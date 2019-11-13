@@ -1,0 +1,943 @@
+2019-02-12 10:22:09,905 sllurp.llrp: INFO: connecting to 192.168.1.105:5084...
+2019-02-12 10:22:09,905 sllurp.llrp: DEBUG: Building protocol for 192.168.1.105:5084
+2019-02-12 10:22:09,905 sllurp.llrp: DEBUG: Antennas in buildProtocol: None
+2019-02-12 10:22:09,905 sllurp.llrp: DEBUG: 192.168.1.105:5084 start_inventory: None
+2019-02-12 10:22:09,905 sllurp.llrp: INFO: will reset reader state on connect
+2019-02-12 10:22:09,905 sllurp.llrp: INFO: will start inventory on connect
+2019-02-12 10:22:09,905 sllurp.llrp: INFO: using antennas: (1,)
+2019-02-12 10:22:09,905 sllurp.llrp: INFO: transmit power: {1: 0}
+2019-02-12 10:22:09,905 sllurp.llrp: INFO: connected to ('192.168.1.105', 5084) (192.168.1.105:5084)
+2019-02-12 10:22:09,905 sllurp.llrp: DEBUG: got 32 bytes from reader: b'043f000000200000000000f600160080000c00035d13ac72d672010000060000'
+2019-02-12 10:22:09,905 sllurp.llrp: DEBUG: expect 32 bytes (have 32)
+2019-02-12 10:22:09,905 sllurp.llrp: DEBUG: deserializing READER_EVENT_NOTIFICATION command
+2019-02-12 10:22:09,937 sllurp.llrp_proto: DEBUG: decode_ReaderEventNotification
+2019-02-12 10:22:09,937 sllurp.llrp_proto: DEBUG: decode_ReaderEventNotificationData (type=246 len=22)
+2019-02-12 10:22:09,952 sllurp.llrp_proto: DEBUG: decode_UTCTimestamp
+2019-02-12 10:22:09,952 sllurp.llrp_proto: DEBUG: decode_UTCTimestamp (type=128 len=12)
+2019-02-12 10:22:09,959 sllurp.llrp_proto: DEBUG: decode_ConnectionAttemptEvent
+2019-02-12 10:22:09,959 sllurp.llrp_proto: DEBUG: decode_ConnectionAttemptEvent (type=256 len=6)
+2019-02-12 10:22:09,959 sllurp.llrp_proto: DEBUG: decode_AntennaEvent
+2019-02-12 10:22:09,959 sllurp.llrp: DEBUG: done deserializing READER_EVENT_NOTIFICATION command
+2019-02-12 10:22:09,959 sllurp.llrp: DEBUG: LLRPMessage received in state 1: <READER_EVENT_NOTIFICATION>
+	<Ver>1</Ver>
+	<Type>63</Type>
+	<ID>0</ID>
+	<ReaderEventNotificationData>
+		<ConnectionAttemptEvent>
+			<Status>'Success'</Status>
+		</ConnectionAttemptEvent>
+	</ReaderEventNotificationData>
+</READER_EVENT_NOTIFICATION>
+2019-02-12 10:22:09,959 sllurp.llrp: DEBUG: starting message callbacks for READER_EVENT_NOTIFICATION
+2019-02-12 10:22:09,959 sllurp.llrp: DEBUG: done with message callbacks for READER_EVENT_NOTIFICATION
+2019-02-12 10:22:09,959 sllurp.llrp: DEBUG: in handleMessage(READER_EVENT_NOTIFICATION), there are 0 Deferreds
+2019-02-12 10:22:09,959 sllurp.llrp: DEBUG: serializing GET_READER_CAPABILITIES command
+2019-02-12 10:22:09,959 sllurp.llrp: DEBUG: serialized bytes: b'04010000000b0000000000'
+2019-02-12 10:22:09,959 sllurp.llrp: DEBUG: done serializing GET_READER_CAPABILITIES command
+2019-02-12 10:22:09,959 sllurp.llrp: DEBUG: state change: STATE_DISCONNECTED -> STATE_SENT_GET_CAPABILITIES
+2019-02-12 10:22:09,974 sllurp.llrp: DEBUG: got 928 bytes from reader: b'040b000003a000000000011f0008000000000089005600044000000007ab000000020010322e302e313230302e312d31343a3436008b000800000000008d000800040004008c00090001000101008c00090002000101008c00090003000101008c00090004000101008e001cf80000fa000001f40000003200000032000001f400000032008f0315034800010090030d009100080000006400910008000100c8009100080002012c009100080003019000910008000401f4009100080005025800910008000602bc0091000800070320009100080008038400910008000903e800910008000a044c00910008000b04b000910008000c051400910008000d057800910008000e05dc00910008000f064000910008001006a40091000800110708009100080012076c00910008001307d00091000800140834009100080015089800910008001608fc009100080017096000910008001809c40091000800190a2800910008001a0a8c00910008001b0af000910008001c0b5400910008001d0bb8009200d580009300d000000032000e0ea2000dfb1a000e2036000de1b6000e222a000e1866000ddbda000e1e42000dd5fe000de792000dddce000e2612000e1672000dff02000e241e000def62000e1c4e000deb7a000e04de000df53e000dd40a000ded6e000de59e000dce2e000e0aba000dc852000e08c6000de986000e128a000e1a5a000dcc3a000dd216000e0cae000de3aa000e1096000df926000df34a000dd022000dc65e000e02ea000df732000ddfc2000e06d2000dfd0e000dd7f2000dca46000df156000e00f6000e147e000dd9e6014801440149002000000000000200030003b2f8000000140000232800002328000000010149002000000001000000010002e80c000000140000232800002328000000010149002000000002800200030004b7ba000000140000426800004268000000010149002000000003000000010004b1ec0000000f0000187e0000187e000000010149002000000004000000010005d0180000000f0000187e0000187e00000001014900200000000580000001000713980000000f0000187e0000187e0000000101490020000000068000000100094cf300000014000030fc000030fc000000010149002000000007800000010005d0180000000f000049700000497000000001014900200000000800000001000516150000000f0000187e0000187e000000010149002000000009000200030004b1ec0000000f0000187e0000187e0000000101470007c00032'
+2019-02-12 10:22:09,974 sllurp.llrp: DEBUG: expect 928 bytes (have 928)
+2019-02-12 10:22:09,974 sllurp.llrp: DEBUG: deserializing GET_READER_CAPABILITIES_RESPONSE command
+2019-02-12 10:22:09,974 sllurp.llrp_proto: DEBUG: decode_GetReaderCapabilitiesResponse
+2019-02-12 10:22:09,974 sllurp.llrp_proto: DEBUG: decode_LLRPStatus
+2019-02-12 10:22:09,974 sllurp.llrp_proto: DEBUG: decode_LLRPStatus: b'011f0008000000000089005600044000000007ab000000020010322e302e313230302e312d31343a3436008b000800000000008d000800040004008c00090001000101008c00090002000101008c00090003000101008c00090004000101008e001cf80000fa000001f40000003200000032000001f400000032008f0315034800010090030d009100080000006400910008000100c8009100080002012c009100080003019000910008000401f4009100080005025800910008000602bc0091000800070320009100080008038400910008000903e800910008000a044c00910008000b04b000910008000c051400910008000d057800910008000e05dc00910008000f064000910008001006a40091000800110708009100080012076c00910008001307d00091000800140834009100080015089800910008001608fc009100080017096000910008001809c40091000800190a2800910008001a0a8c00910008001b0af000910008001c0b5400910008001d0bb8009200d580009300d000000032000e0ea2000dfb1a000e2036000de1b6000e222a000e1866000ddbda000e1e42000dd5fe000de792000dddce000e2612000e1672000dff02000e241e000def62000e1c4e000deb7a000e04de000df53e000dd40a000ded6e000de59e000dce2e000e0aba000dc852000e08c6000de986000e128a000e1a5a000dcc3a000dd216000e0cae000de3aa000e1096000df926000df34a000dd022000dc65e000e02ea000df732000ddfc2000e06d2000dfd0e000dd7f2000dca46000df156000e00f6000e147e000dd9e6014801440149002000000000000200030003b2f8000000140000232800002328000000010149002000000001000000010002e80c000000140000232800002328000000010149002000000002800200030004b7ba000000140000426800004268000000010149002000000003000000010004b1ec0000000f0000187e0000187e000000010149002000000004000000010005d0180000000f0000187e0000187e00000001014900200000000580000001000713980000000f0000187e0000187e0000000101490020000000068000000100094cf300000014000030fc000030fc000000010149002000000007800000010005d0180000000f000049700000497000000001014900200000000800000001000516150000000f0000187e0000187e000000010149002000000009000200030004b1ec0000000f0000187e0000187e0000000101470007c00032'
+2019-02-12 10:22:09,990 sllurp.llrp_proto: DEBUG: decode_LLRPStatus (type=287 len=8)
+2019-02-12 10:22:09,990 sllurp.llrp_proto: DEBUG: decode_FieldError
+2019-02-12 10:22:09,990 sllurp.llrp_proto: DEBUG: no FieldError
+2019-02-12 10:22:09,990 sllurp.llrp_proto: DEBUG: decode_ParameterError
+2019-02-12 10:22:09,990 sllurp.llrp_proto: DEBUG: no ParameterError
+2019-02-12 10:22:09,990 sllurp.llrp_proto: DEBUG: decode_GeneralDeviceCapabilities
+2019-02-12 10:22:10,006 sllurp.llrp_proto: DEBUG: decode_GeneralDeviceCapabilities (type=137 len=86)
+2019-02-12 10:22:10,006 sllurp.llrp_proto: DEBUG: decode_ReceiveSensitivityTableEntry
+2019-02-12 10:22:10,006 sllurp.llrp_proto: DEBUG: decode_ReceiveSensitivityTableEntry (type=139 len=8)
+2019-02-12 10:22:10,021 sllurp.llrp_proto: DEBUG: decode_PerAntennaReceiveSensitivityRange
+2019-02-12 10:22:10,021 sllurp.llrp_proto: DEBUG: decode_GPIOCapabilities
+2019-02-12 10:22:10,021 sllurp.llrp_proto: DEBUG: decode_GPIOCapabilities (type=141 len=8)
+2019-02-12 10:22:10,037 sllurp.llrp_proto: DEBUG: decode_PerAntennaAirProtocol
+2019-02-12 10:22:10,037 sllurp.llrp_proto: DEBUG: decode_PerAntennaAirProtocol (type=140 len=9)
+2019-02-12 10:22:10,037 sllurp.llrp_proto: DEBUG: decode_MaximumReceiveSensitivity
+2019-02-12 10:22:10,053 sllurp.llrp_proto: DEBUG: decode_LLRPCapabilities
+2019-02-12 10:22:10,059 sllurp.llrp_proto: DEBUG: decode_LLRPCapabilities (type=142 len=28)
+2019-02-12 10:22:10,059 sllurp.llrp_proto: DEBUG: decode_RegulatoryCapabilities
+2019-02-12 10:22:10,059 sllurp.llrp_proto: DEBUG: decode_RegulatoryCapabilities (type=143 len=789)
+2019-02-12 10:22:10,079 sllurp.llrp_proto: DEBUG: decode_UHFBandCapabilities
+2019-02-12 10:22:10,085 sllurp.llrp_proto: DEBUG: decode_UHFBandCapabilities (type=144 len=781)
+2019-02-12 10:22:10,087 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry
+2019-02-12 10:22:10,087 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry (type=145 len=8)
+2019-02-12 10:22:10,103 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry
+2019-02-12 10:22:10,103 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry (type=145 len=8)
+2019-02-12 10:22:10,103 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry
+2019-02-12 10:22:10,118 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry (type=145 len=8)
+2019-02-12 10:22:10,118 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry
+2019-02-12 10:22:10,118 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry (type=145 len=8)
+2019-02-12 10:22:10,134 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry
+2019-02-12 10:22:10,134 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry (type=145 len=8)
+2019-02-12 10:22:10,150 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry
+2019-02-12 10:22:10,150 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry (type=145 len=8)
+2019-02-12 10:22:10,159 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry
+2019-02-12 10:22:10,159 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry (type=145 len=8)
+2019-02-12 10:22:10,177 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry
+2019-02-12 10:22:10,180 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry (type=145 len=8)
+2019-02-12 10:22:10,180 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry
+2019-02-12 10:22:10,180 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry (type=145 len=8)
+2019-02-12 10:22:10,195 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry
+2019-02-12 10:22:10,195 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry (type=145 len=8)
+2019-02-12 10:22:10,211 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry
+2019-02-12 10:22:10,211 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry (type=145 len=8)
+2019-02-12 10:22:10,211 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry
+2019-02-12 10:22:10,227 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry (type=145 len=8)
+2019-02-12 10:22:10,227 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry
+2019-02-12 10:22:10,242 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry (type=145 len=8)
+2019-02-12 10:22:10,242 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry
+2019-02-12 10:22:10,242 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry (type=145 len=8)
+2019-02-12 10:22:10,259 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry
+2019-02-12 10:22:10,259 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry (type=145 len=8)
+2019-02-12 10:22:10,259 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry
+2019-02-12 10:22:10,275 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry (type=145 len=8)
+2019-02-12 10:22:10,275 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry
+2019-02-12 10:22:10,290 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry (type=145 len=8)
+2019-02-12 10:22:10,290 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry
+2019-02-12 10:22:10,290 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry (type=145 len=8)
+2019-02-12 10:22:10,306 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry
+2019-02-12 10:22:10,306 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry (type=145 len=8)
+2019-02-12 10:22:10,306 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry
+2019-02-12 10:22:10,321 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry (type=145 len=8)
+2019-02-12 10:22:10,321 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry
+2019-02-12 10:22:10,337 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry (type=145 len=8)
+2019-02-12 10:22:10,337 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry
+2019-02-12 10:22:10,337 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry (type=145 len=8)
+2019-02-12 10:22:10,353 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry
+2019-02-12 10:22:10,359 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry (type=145 len=8)
+2019-02-12 10:22:10,359 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry
+2019-02-12 10:22:10,375 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry (type=145 len=8)
+2019-02-12 10:22:10,375 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry
+2019-02-12 10:22:10,390 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry (type=145 len=8)
+2019-02-12 10:22:10,390 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry
+2019-02-12 10:22:10,390 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry (type=145 len=8)
+2019-02-12 10:22:10,406 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry
+2019-02-12 10:22:10,406 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry (type=145 len=8)
+2019-02-12 10:22:10,406 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry
+2019-02-12 10:22:10,422 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry (type=145 len=8)
+2019-02-12 10:22:10,422 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry
+2019-02-12 10:22:10,422 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry (type=145 len=8)
+2019-02-12 10:22:10,437 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry
+2019-02-12 10:22:10,437 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry (type=145 len=8)
+2019-02-12 10:22:10,453 sllurp.llrp_proto: DEBUG: decode_TransmitPowerLevelTableEntry
+2019-02-12 10:22:10,459 sllurp.llrp_proto: DEBUG: decode_FrequencyInformation
+2019-02-12 10:22:10,459 sllurp.llrp_proto: DEBUG: decode_FrequencyInformation (type=146 len=213)
+2019-02-12 10:22:10,475 sllurp.llrp_proto: DEBUG: decode_FrequencyHopTable
+2019-02-12 10:22:10,475 sllurp.llrp_proto: DEBUG: decode_FrequencyHopTable (type=147 len=208)
+2019-02-12 10:22:10,475 sllurp.llrp_proto: DEBUG: decode_FrequencyHopTable
+2019-02-12 10:22:10,491 sllurp.llrp_proto: DEBUG: decode_FixedFrequencyTable
+2019-02-12 10:22:10,491 sllurp.llrp_proto: DEBUG: decode_UHFRFModeTable
+2019-02-12 10:22:10,491 sllurp.llrp_proto: DEBUG: decode_UHFRFModeTable (type=328 len=324)
+2019-02-12 10:22:10,506 sllurp.llrp_proto: DEBUG: decode_UHFRFModeTable (type=328 len=324)
+2019-02-12 10:22:10,506 sllurp.llrp_proto: DEBUG: decode_UHFC1G2RFModeTableEntry
+2019-02-12 10:22:10,522 sllurp.llrp_proto: DEBUG: decode_UHFC1G2RFModeTableEntry (type=329 len=32)
+2019-02-12 10:22:10,522 sllurp.llrp_proto: DEBUG: decode_UHFC1G2RFModeTableEntry
+2019-02-12 10:22:10,522 sllurp.llrp_proto: DEBUG: decode_UHFC1G2RFModeTableEntry (type=329 len=32)
+2019-02-12 10:22:10,538 sllurp.llrp_proto: DEBUG: decode_UHFC1G2RFModeTableEntry
+2019-02-12 10:22:10,538 sllurp.llrp_proto: DEBUG: decode_UHFC1G2RFModeTableEntry (type=329 len=32)
+2019-02-12 10:22:10,553 sllurp.llrp_proto: DEBUG: decode_UHFC1G2RFModeTableEntry
+2019-02-12 10:22:10,560 sllurp.llrp_proto: DEBUG: decode_UHFC1G2RFModeTableEntry (type=329 len=32)
+2019-02-12 10:22:10,560 sllurp.llrp_proto: DEBUG: decode_UHFC1G2RFModeTableEntry
+2019-02-12 10:22:10,575 sllurp.llrp_proto: DEBUG: decode_UHFC1G2RFModeTableEntry (type=329 len=32)
+2019-02-12 10:22:10,575 sllurp.llrp_proto: DEBUG: decode_UHFC1G2RFModeTableEntry
+2019-02-12 10:22:10,591 sllurp.llrp_proto: DEBUG: decode_UHFC1G2RFModeTableEntry (type=329 len=32)
+2019-02-12 10:22:10,591 sllurp.llrp_proto: DEBUG: decode_UHFC1G2RFModeTableEntry
+2019-02-12 10:22:10,607 sllurp.llrp_proto: DEBUG: decode_UHFC1G2RFModeTableEntry (type=329 len=32)
+2019-02-12 10:22:10,607 sllurp.llrp_proto: DEBUG: decode_UHFC1G2RFModeTableEntry
+2019-02-12 10:22:10,607 sllurp.llrp_proto: DEBUG: decode_UHFC1G2RFModeTableEntry (type=329 len=32)
+2019-02-12 10:22:10,622 sllurp.llrp_proto: DEBUG: decode_UHFC1G2RFModeTableEntry
+2019-02-12 10:22:10,622 sllurp.llrp_proto: DEBUG: decode_UHFC1G2RFModeTableEntry (type=329 len=32)
+2019-02-12 10:22:10,638 sllurp.llrp_proto: DEBUG: decode_UHFC1G2RFModeTableEntry
+2019-02-12 10:22:10,638 sllurp.llrp_proto: DEBUG: decode_UHFC1G2RFModeTableEntry (type=329 len=32)
+2019-02-12 10:22:10,653 sllurp.llrp_proto: DEBUG: decode_UHFC1G2RFModeTableEntry
+2019-02-12 10:22:10,660 sllurp.llrp_proto: DEBUG: decode_RFSurveyFrequencyCapabilities
+2019-02-12 10:22:10,660 sllurp.llrp: DEBUG: done deserializing GET_READER_CAPABILITIES_RESPONSE command
+2019-02-12 10:22:10,660 sllurp.llrp: DEBUG: LLRPMessage received in state 21: <GET_READER_CAPABILITIES_RESPONSE>
+	<Ver>1</Ver>
+	<Type>11</Type>
+	<ID>0</ID>
+	<LLRPStatus>
+		<StatusCode>'Success'</StatusCode>
+		<ErrorDescription>b''</ErrorDescription>
+	</LLRPStatus>
+	<GeneralDeviceCapabilities>
+		<MaxNumberOfAntennaSupported>4</MaxNumberOfAntennaSupported>
+		<CanSetAntennaProperties>False</CanSetAntennaProperties>
+		<HasUTCClockCapability>True</HasUTCClockCapability>
+		<DeviceManufacturerName>1963</DeviceManufacturerName>
+		<ModelName>2</ModelName>
+		<FirmwareVersionByteCount>16</FirmwareVersionByteCount>
+		<ReaderFirmwareVersion>b'2.0.1200.1-14:46'</ReaderFirmwareVersion>
+		<ReceiveSensitivityTableEntry>
+			<Index>0</Index>
+			<ReceiveSensitivityValue>0</ReceiveSensitivityValue>
+		</ReceiveSensitivityTableEntry>
+		<GPIOCapabilities>
+			<NumGPIs>4</NumGPIs>
+		</GPIOCapabilities>
+		<PerAntennaAirProtocol>
+			<AntennaID>1</AntennaID>
+			<NumProtocols>1</NumProtocols>
+		</PerAntennaAirProtocol>
+	</GeneralDeviceCapabilities>
+	<LLRPCapabilities>
+		<CanDoRFSurvey>True</CanDoRFSurvey>
+		<CanReportBufferFillWarning>True</CanReportBufferFillWarning>
+		<SupportsClientRequestOpSpec>True</SupportsClientRequestOpSpec>
+		<CanDoTagInventoryStateAwareSingulation>True</CanDoTagInventoryStateAwareSingulation>
+		<SupportsEventAndReportHolding>True</SupportsEventAndReportHolding>
+		<MaxPriorityLevelSupported>0</MaxPriorityLevelSupported>
+		<ClientRequestOpSpecTimeout>250</ClientRequestOpSpecTimeout>
+		<MaxNumROSpec>500</MaxNumROSpec>
+		<MaxNumSpecsPerROSpec>50</MaxNumSpecsPerROSpec>
+		<MaxNumInventoryParametersSpecsPerAISpec>50</MaxNumInventoryParametersSpecsPerAISpec>
+		<MaxNumAccessSpec>500</MaxNumAccessSpec>
+		<MaxNumOpSpecsPerAccessSpec>50</MaxNumOpSpecsPerAccessSpec>
+	</LLRPCapabilities>
+	<RegulatoryCapabilities>
+		<CountryCode>840</CountryCode>
+		<CommunicationsStandard>1</CommunicationsStandard>
+		<UHFBandCapabilities>
+			<FrequencyInformation>
+				<Hopping>True</Hopping>
+			</FrequencyInformation>
+			<UHFRFModeTable>
+			</UHFRFModeTable>
+		</UHFBandCapabilities>
+	</RegulatoryCapabilities>
+	<AirProtocolLLRPCapabilities>b'\x01G\x00\x07\xc0\x002'</AirProtocolLLRPCapabilities>
+</GET_READER_CAPABILITIES_RESPONSE>
+2019-02-12 10:22:10,660 sllurp.llrp: DEBUG: starting message callbacks for GET_READER_CAPABILITIES_RESPONSE
+2019-02-12 10:22:10,660 sllurp.llrp: DEBUG: done with message callbacks for GET_READER_CAPABILITIES_RESPONSE
+2019-02-12 10:22:10,660 sllurp.llrp: DEBUG: in handleMessage(GET_READER_CAPABILITIES_RESPONSE), there are 1 Deferreds
+2019-02-12 10:22:10,676 sllurp.llrp: DEBUG: Capabilities: {'AirProtocolLLRPCapabilities': b'\x01G\x00\x07\xc0\x002',
+ 'GeneralDeviceCapabilities': {'CanSetAntennaProperties': False,
+                               'DeviceManufacturerName': 1963,
+                               'FirmwareVersionByteCount': 16,
+                               'GPIOCapabilities': {'NumGPIs': 4},
+                               'HasUTCClockCapability': True,
+                               'MaxNumberOfAntennaSupported': 4,
+                               'ModelName': 2,
+                               'PerAntennaAirProtocol': {'AntennaID': 1,
+                                                         'NumProtocols': 1,
+                                                         'ProtocolID1': 1},
+                               'ReaderFirmwareVersion': b'2.0.1200.1-14:46',
+                               'ReceiveSensitivityTableEntry': {'Index': 0,
+                                                                'ReceiveSensitivityValue': 0}},
+ 'ID': 0,
+ 'LLRPCapabilities': {'CanDoRFSurvey': True,
+                      'CanDoTagInventoryStateAwareSingulation': True,
+                      'CanReportBufferFillWarning': True,
+                      'ClientRequestOpSpecTimeout': 250,
+                      'MaxNumAccessSpec': 500,
+                      'MaxNumInventoryParametersSpecsPerAISpec': 50,
+                      'MaxNumOpSpecsPerAccessSpec': 50,
+                      'MaxNumROSpec': 500,
+                      'MaxNumSpecsPerROSpec': 50,
+                      'MaxPriorityLevelSupported': 0,
+                      'SupportsClientRequestOpSpec': True,
+                      'SupportsEventAndReportHolding': True},
+ 'LLRPStatus': {'ErrorDescription': b'', 'StatusCode': 'Success'},
+ 'RegulatoryCapabilities': {'CommunicationsStandard': 1,
+                            'CountryCode': 840,
+                            'UHFBandCapabilities': {'FrequencyInformation': {'FrequencyHopTable0': {'Frequency1': 921250,
+                                                                                                    'Frequency10': 911250,
+                                                                                                    'Frequency11': 908750,
+                                                                                                    'Frequency12': 927250,
+                                                                                                    'Frequency13': 923250,
+                                                                                                    'Frequency14': 917250,
+                                                                                                    'Frequency15': 926750,
+                                                                                                    'Frequency16': 913250,
+                                                                                                    'Frequency17': 924750,
+                                                                                                    'Frequency18': 912250,
+                                                                                                    'Frequency19': 918750,
+                                                                                                    'Frequency2': 916250,
+                                                                                                    'Frequency20': 914750,
+                                                                                                    'Frequency21': 906250,
+                                                                                                    'Frequency22': 912750,
+                                                                                                    'Frequency23': 910750,
+                                                                                                    'Frequency24': 904750,
+                                                                                                    'Frequency25': 920250,
+                                                                                                    'Frequency26': 903250,
+                                                                                                    'Frequency27': 919750,
+                                                                                                    'Frequency28': 911750,
+                                                                                                    'Frequency29': 922250,
+                                                                                                    'Frequency3': 925750,
+                                                                                                    'Frequency30': 924250,
+                                                                                                    'Frequency31': 904250,
+                                                                                                    'Frequency32': 905750,
+                                                                                                    'Frequency33': 920750,
+                                                                                                    'Frequency34': 910250,
+                                                                                                    'Frequency35': 921750,
+                                                                                                    'Frequency36': 915750,
+                                                                                                    'Frequency37': 914250,
+                                                                                                    'Frequency38': 905250,
+                                                                                                    'Frequency39': 902750,
+                                                                                                    'Frequency4': 909750,
+                                                                                                    'Frequency40': 918250,
+                                                                                                    'Frequency41': 915250,
+                                                                                                    'Frequency42': 909250,
+                                                                                                    'Frequency43': 919250,
+                                                                                                    'Frequency44': 916750,
+                                                                                                    'Frequency45': 907250,
+                                                                                                    'Frequency46': 903750,
+                                                                                                    'Frequency47': 913750,
+                                                                                                    'Frequency48': 917750,
+                                                                                                    'Frequency49': 922750,
+                                                                                                    'Frequency5': 926250,
+                                                                                                    'Frequency50': 907750,
+                                                                                                    'Frequency6': 923750,
+                                                                                                    'Frequency7': 908250,
+                                                                                                    'Frequency8': 925250,
+                                                                                                    'Frequency9': 906750,
+                                                                                                    'HopTableId': 0,
+                                                                                                    'NumHops': 50},
+                                                                             'Hopping': True},
+                                                    'TransmitPowerLevelTableEntry0': {'Index': 0,
+                                                                                      'TransmitPowerValue': 100},
+                                                    'TransmitPowerLevelTableEntry1': {'Index': 1,
+                                                                                      'TransmitPowerValue': 200},
+                                                    'TransmitPowerLevelTableEntry10': {'Index': 10,
+                                                                                       'TransmitPowerValue': 1100},
+                                                    'TransmitPowerLevelTableEntry11': {'Index': 11,
+                                                                                       'TransmitPowerValue': 1200},
+                                                    'TransmitPowerLevelTableEntry12': {'Index': 12,
+                                                                                       'TransmitPowerValue': 1300},
+                                                    'TransmitPowerLevelTableEntry13': {'Index': 13,
+                                                                                       'TransmitPowerValue': 1400},
+                                                    'TransmitPowerLevelTableEntry14': {'Index': 14,
+                                                                                       'TransmitPowerValue': 1500},
+                                                    'TransmitPowerLevelTableEntry15': {'Index': 15,
+                                                                                       'TransmitPowerValue': 1600},
+                                                    'TransmitPowerLevelTableEntry16': {'Index': 16,
+                                                                                       'TransmitPowerValue': 1700},
+                                                    'TransmitPowerLevelTableEntry17': {'Index': 17,
+                                                                                       'TransmitPowerValue': 1800},
+                                                    'TransmitPowerLevelTableEntry18': {'Index': 18,
+                                                                                       'TransmitPowerValue': 1900},
+                                                    'TransmitPowerLevelTableEntry19': {'Index': 19,
+                                                                                       'TransmitPowerValue': 2000},
+                                                    'TransmitPowerLevelTableEntry2': {'Index': 2,
+                                                                                      'TransmitPowerValue': 300},
+                                                    'TransmitPowerLevelTableEntry20': {'Index': 20,
+                                                                                       'TransmitPowerValue': 2100},
+                                                    'TransmitPowerLevelTableEntry21': {'Index': 21,
+                                                                                       'TransmitPowerValue': 2200},
+                                                    'TransmitPowerLevelTableEntry22': {'Index': 22,
+                                                                                       'TransmitPowerValue': 2300},
+                                                    'TransmitPowerLevelTableEntry23': {'Index': 23,
+                                                                                       'TransmitPowerValue': 2400},
+                                                    'TransmitPowerLevelTableEntry24': {'Index': 24,
+                                                                                       'TransmitPowerValue': 2500},
+                                                    'TransmitPowerLevelTableEntry25': {'Index': 25,
+                                                                                       'TransmitPowerValue': 2600},
+                                                    'TransmitPowerLevelTableEntry26': {'Index': 26,
+                                                                                       'TransmitPowerValue': 2700},
+                                                    'TransmitPowerLevelTableEntry27': {'Index': 27,
+                                                                                       'TransmitPowerValue': 2800},
+                                                    'TransmitPowerLevelTableEntry28': {'Index': 28,
+                                                                                       'TransmitPowerValue': 2900},
+                                                    'TransmitPowerLevelTableEntry29': {'Index': 29,
+                                                                                       'TransmitPowerValue': 3000},
+                                                    'TransmitPowerLevelTableEntry3': {'Index': 3,
+                                                                                      'TransmitPowerValue': 400},
+                                                    'TransmitPowerLevelTableEntry4': {'Index': 4,
+                                                                                      'TransmitPowerValue': 500},
+                                                    'TransmitPowerLevelTableEntry5': {'Index': 5,
+                                                                                      'TransmitPowerValue': 600},
+                                                    'TransmitPowerLevelTableEntry6': {'Index': 6,
+                                                                                      'TransmitPowerValue': 700},
+                                                    'TransmitPowerLevelTableEntry7': {'Index': 7,
+                                                                                      'TransmitPowerValue': 800},
+                                                    'TransmitPowerLevelTableEntry8': {'Index': 8,
+                                                                                      'TransmitPowerValue': 900},
+                                                    'TransmitPowerLevelTableEntry9': {'Index': 9,
+                                                                                      'TransmitPowerValue': 1000},
+                                                    'UHFRFModeTable': {'UHFC1G2RFModeTableEntry0': {'BDR': 242424,
+                                                                                                    'C': 0,
+                                                                                                    'FLM': 0,
+                                                                                                    'M': 3,
+                                                                                                    'MaxTari': 9000,
+                                                                                                    'MinTari': 9000,
+                                                                                                    'Mod': 2,
+                                                                                                    'ModeIdentifier': 0,
+                                                                                                    'PIE': 20,
+                                                                                                    'R': 0,
+                                                                                                    'StepTari': 1},
+                                                                       'UHFC1G2RFModeTableEntry1': {'BDR': 190476,
+                                                                                                    'C': 0,
+                                                                                                    'FLM': 0,
+                                                                                                    'M': 1,
+                                                                                                    'MaxTari': 9000,
+                                                                                                    'MinTari': 9000,
+                                                                                                    'Mod': 0,
+                                                                                                    'ModeIdentifier': 1,
+                                                                                                    'PIE': 20,
+                                                                                                    'R': 0,
+                                                                                                    'StepTari': 1},
+                                                                       'UHFC1G2RFModeTableEntry2': {'BDR': 309178,
+                                                                                                    'C': 0,
+                                                                                                    'FLM': 0,
+                                                                                                    'M': 3,
+                                                                                                    'MaxTari': 17000,
+                                                                                                    'MinTari': 17000,
+                                                                                                    'Mod': 2,
+                                                                                                    'ModeIdentifier': 2,
+                                                                                                    'PIE': 20,
+                                                                                                    'R': 1,
+                                                                                                    'StepTari': 1},
+                                                                       'UHFC1G2RFModeTableEntry3': {'BDR': 307692,
+                                                                                                    'C': 0,
+                                                                                                    'FLM': 0,
+                                                                                                    'M': 1,
+                                                                                                    'MaxTari': 6270,
+                                                                                                    'MinTari': 6270,
+                                                                                                    'Mod': 0,
+                                                                                                    'ModeIdentifier': 3,
+                                                                                                    'PIE': 15,
+                                                                                                    'R': 0,
+                                                                                                    'StepTari': 1},
+                                                                       'UHFC1G2RFModeTableEntry4': {'BDR': 380952,
+                                                                                                    'C': 0,
+                                                                                                    'FLM': 0,
+                                                                                                    'M': 1,
+                                                                                                    'MaxTari': 6270,
+                                                                                                    'MinTari': 6270,
+                                                                                                    'Mod': 0,
+                                                                                                    'ModeIdentifier': 4,
+                                                                                                    'PIE': 15,
+                                                                                                    'R': 0,
+                                                                                                    'StepTari': 1},
+                                                                       'UHFC1G2RFModeTableEntry5': {'BDR': 463768,
+                                                                                                    'C': 0,
+                                                                                                    'FLM': 0,
+                                                                                                    'M': 1,
+                                                                                                    'MaxTari': 6270,
+                                                                                                    'MinTari': 6270,
+                                                                                                    'Mod': 0,
+                                                                                                    'ModeIdentifier': 5,
+                                                                                                    'PIE': 15,
+                                                                                                    'R': 1,
+                                                                                                    'StepTari': 1},
+                                                                       'UHFC1G2RFModeTableEntry6': {'BDR': 609523,
+                                                                                                    'C': 0,
+                                                                                                    'FLM': 0,
+                                                                                                    'M': 1,
+                                                                                                    'MaxTari': 12540,
+                                                                                                    'MinTari': 12540,
+                                                                                                    'Mod': 0,
+                                                                                                    'ModeIdentifier': 6,
+                                                                                                    'PIE': 20,
+                                                                                                    'R': 1,
+                                                                                                    'StepTari': 1},
+                                                                       'UHFC1G2RFModeTableEntry7': {'BDR': 380952,
+                                                                                                    'C': 0,
+                                                                                                    'FLM': 0,
+                                                                                                    'M': 1,
+                                                                                                    'MaxTari': 18800,
+                                                                                                    'MinTari': 18800,
+                                                                                                    'Mod': 0,
+                                                                                                    'ModeIdentifier': 7,
+                                                                                                    'PIE': 15,
+                                                                                                    'R': 1,
+                                                                                                    'StepTari': 1},
+                                                                       'UHFC1G2RFModeTableEntry8': {'BDR': 333333,
+                                                                                                    'C': 0,
+                                                                                                    'FLM': 0,
+                                                                                                    'M': 1,
+                                                                                                    'MaxTari': 6270,
+                                                                                                    'MinTari': 6270,
+                                                                                                    'Mod': 0,
+                                                                                                    'ModeIdentifier': 8,
+                                                                                                    'PIE': 15,
+                                                                                                    'R': 0,
+                                                                                                    'StepTari': 1},
+                                                                       'UHFC1G2RFModeTableEntry9': {'BDR': 307692,
+                                                                                                    'C': 0,
+                                                                                                    'FLM': 0,
+                                                                                                    'M': 3,
+                                                                                                    'MaxTari': 6270,
+                                                                                                    'MinTari': 6270,
+                                                                                                    'Mod': 2,
+                                                                                                    'ModeIdentifier': 9,
+                                                                                                    'PIE': 15,
+                                                                                                    'R': 0,
+                                                                                                    'StepTari': 1}}}},
+ 'Type': 11,
+ 'Ver': 1}
+2019-02-12 10:22:10,691 sllurp.llrp: DEBUG: set antennas: (1,)
+2019-02-12 10:22:10,691 sllurp.llrp: DEBUG: tx_power_table: [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 18.0, 19.0, 20.0, 21.0, 22.0, 23.0, 24.0, 25.0, 26.0, 27.0, 28.0, 29.0, 30.0, 0]
+2019-02-12 10:22:10,691 sllurp.llrp: DEBUG: requested tx_power: {1: 0}
+2019-02-12 10:22:10,691 sllurp.llrp: DEBUG: tx_pow_validated: {1: (29, 30.0)}
+2019-02-12 10:22:10,691 sllurp.llrp: DEBUG: tx_power for antenna 1: 29 (30.0 dBm)
+2019-02-12 10:22:10,691 sllurp.llrp: DEBUG: Setting mode from modulation=M4
+2019-02-12 10:22:10,691 sllurp.llrp: INFO: using reader mode: {'ModeIdentifier': 0, 'Mod': 2, 'FLM': 0, 'M': 3, 'BDR': 242424, 'PIE': 20, 'MinTari': 9000, 'MaxTari': 9000, 'StepTari': 1, 'R': 0, 'C': 0}
+2019-02-12 10:22:10,691 sllurp.llrp: DEBUG: running 1 Deferreds for GET_READER_CAPABILITIES_RESPONSE; isSuccess=True
+2019-02-12 10:22:10,691 sllurp.llrp: DEBUG: state change: STATE_SENT_GET_CAPABILITIES -> STATE_CONNECTED
+2019-02-12 10:22:10,691 sllurp.llrp: DEBUG: serializing GET_READER_CONFIG command
+2019-02-12 10:22:10,691 sllurp.llrp: DEBUG: serialized bytes: b'0402000000110000000000000000000000'
+2019-02-12 10:22:10,691 sllurp.llrp: DEBUG: done serializing GET_READER_CONFIG command
+2019-02-12 10:22:10,691 sllurp.llrp: DEBUG: state change: STATE_CONNECTED -> STATE_SENT_GET_CONFIG
+2019-02-12 10:22:10,707 sllurp.llrp: DEBUG: got 599 bytes from reader: b'040c0000025700000000011f00080000000000da000d0000060010403bf0db00dd0009800001000000dd0009800002000000dd0009800003000000dd0009800004000000de005a000100df0006000000e0000a00000027001d014a004400014f00080004187e0150000b4000100000000003ff000d000007ab000000070003ff0012000007ab0000002800000000000003ff000d000007ab000000680000de005a000200df0006000000e0000a00000027001d014a004400014f00080004187e0150000b4000100000000003ff000d000007ab000000070003ff0012000007ab0000002800000000000003ff000d000007ab000000680000de005a000300df0006000000e0000a00000027001d014a004400014f00080004187e0150000b4000100000000003ff000d000007ab000000070003ff0012000007ab0000002800000000000003ff000d000007ab000000680000de005a000400df0006000000e0000a00000027001d014a004400014f00080004187e0150000b4000100000000003ff000d000007ab000000070003ff0012000007ab0000002800000000000003ff000d000007ab000000680000f4004300f5000700000000f5000700018000f5000700028000f5000700038000f5000700048000f5000700058000f5000700068000f5000700078000f5000700088000ed001202000000ee000bffc0015c0005c000ef00050000d90008000201d300dc0009000000000000e100080001800000e100080002800000e100080003800000e100080004800000db000700010000db000700020000db000700030000db000700040000e2000580'
+2019-02-12 10:22:10,707 sllurp.llrp: DEBUG: expect 599 bytes (have 599)
+2019-02-12 10:22:10,707 sllurp.llrp: DEBUG: deserializing GET_READER_CONFIG_RESPONSE command
+2019-02-12 10:22:10,707 sllurp.llrp_proto: DEBUG: decode_GetReaderConfigResponse
+2019-02-12 10:22:10,722 sllurp.llrp_proto: DEBUG: decode_LLRPStatus
+2019-02-12 10:22:10,722 sllurp.llrp_proto: DEBUG: decode_LLRPStatus: b'011f00080000000000da000d0000060010403bf0db00dd0009800001000000dd0009800002000000dd0009800003000000dd0009800004000000de005a000100df0006000000e0000a00000027001d014a004400014f00080004187e0150000b4000100000000003ff000d000007ab000000070003ff0012000007ab0000002800000000000003ff000d000007ab000000680000de005a000200df0006000000e0000a00000027001d014a004400014f00080004187e0150000b4000100000000003ff000d000007ab000000070003ff0012000007ab0000002800000000000003ff000d000007ab000000680000de005a000300df0006000000e0000a00000027001d014a004400014f00080004187e0150000b4000100000000003ff000d000007ab000000070003ff0012000007ab0000002800000000000003ff000d000007ab000000680000de005a000400df0006000000e0000a00000027001d014a004400014f00080004187e0150000b4000100000000003ff000d000007ab000000070003ff0012000007ab0000002800000000000003ff000d000007ab000000680000f4004300f5000700000000f5000700018000f5000700028000f5000700038000f5000700048000f5000700058000f5000700068000f5000700078000f5000700088000ed001202000000ee000bffc0015c0005c000ef00050000d90008000201d300dc0009000000000000e100080001800000e100080002800000e100080003800000e100080004800000db000700010000db000700020000db000700030000db000700040000e2000580'
+2019-02-12 10:22:10,722 sllurp.llrp_proto: DEBUG: decode_LLRPStatus (type=287 len=8)
+2019-02-12 10:22:10,722 sllurp.llrp_proto: DEBUG: decode_FieldError
+2019-02-12 10:22:10,738 sllurp.llrp_proto: DEBUG: no FieldError
+2019-02-12 10:22:10,738 sllurp.llrp_proto: DEBUG: decode_ParameterError
+2019-02-12 10:22:10,738 sllurp.llrp_proto: DEBUG: no ParameterError
+2019-02-12 10:22:10,738 sllurp.llrp_proto: DEBUG: TODO: decode rest of GET_READER_CONFIG_RESPONSE
+2019-02-12 10:22:10,738 sllurp.llrp: DEBUG: done deserializing GET_READER_CONFIG_RESPONSE command
+2019-02-12 10:22:10,738 sllurp.llrp: DEBUG: LLRPMessage received in state 4: <GET_READER_CONFIG_RESPONSE>
+	<Ver>1</Ver>
+	<Type>12</Type>
+	<ID>0</ID>
+	<LLRPStatus>
+		<StatusCode>'Success'</StatusCode>
+		<ErrorDescription>b''</ErrorDescription>
+	</LLRPStatus>
+</GET_READER_CONFIG_RESPONSE>
+2019-02-12 10:22:10,738 sllurp.llrp: DEBUG: starting message callbacks for GET_READER_CONFIG_RESPONSE
+2019-02-12 10:22:10,738 sllurp.llrp: DEBUG: done with message callbacks for GET_READER_CONFIG_RESPONSE
+2019-02-12 10:22:10,738 sllurp.llrp: DEBUG: in handleMessage(GET_READER_CONFIG_RESPONSE), there are 1 Deferreds
+2019-02-12 10:22:10,738 sllurp.llrp: DEBUG: running 1 Deferreds for GET_READER_CONFIG_RESPONSE; isSuccess=True
+2019-02-12 10:22:10,738 sllurp.llrp: DEBUG: state change: STATE_SENT_GET_CONFIG -> STATE_SENT_GET_CONFIG
+2019-02-12 10:22:10,738 sllurp.llrp: DEBUG: serializing ENABLE_EVENTS_AND_REPORTS command
+2019-02-12 10:22:10,738 sllurp.llrp: DEBUG: serialized bytes: b'04400000000a00000000'
+2019-02-12 10:22:10,738 sllurp.llrp: DEBUG: done serializing ENABLE_EVENTS_AND_REPORTS command
+2019-02-12 10:22:10,738 sllurp.llrp: DEBUG: serializing SET_READER_CONFIG command
+2019-02-12 10:22:10,738 sllurp.llrp: DEBUG: serialized bytes: b'04030000000b0000000000'
+2019-02-12 10:22:10,738 sllurp.llrp: DEBUG: done serializing SET_READER_CONFIG command
+2019-02-12 10:22:10,738 sllurp.llrp: DEBUG: state change: STATE_SENT_GET_CONFIG -> STATE_SENT_SET_CONFIG
+2019-02-12 10:22:10,738 sllurp.llrp: DEBUG: got 10 bytes from reader: b'043d0000000a00000001'
+2019-02-12 10:22:10,738 sllurp.llrp: DEBUG: expect 10 bytes (have 10)
+2019-02-12 10:22:10,738 sllurp.llrp: DEBUG: deserializing RO_ACCESS_REPORT command
+2019-02-12 10:22:10,754 sllurp.llrp_proto: DEBUG: decode_ROAccessReport
+2019-02-12 10:22:10,760 sllurp.llrp_proto: DEBUG: decode_TagReportData
+2019-02-12 10:22:10,760 sllurp.llrp: DEBUG: done deserializing RO_ACCESS_REPORT command
+2019-02-12 10:22:10,760 sllurp.llrp: DEBUG: LLRPMessage received in state 5: <RO_ACCESS_REPORT>
+	<Ver>1</Ver>
+	<Type>61</Type>
+	<ID>1</ID>
+	<TagReportData>[]</TagReportData>
+</RO_ACCESS_REPORT>
+2019-02-12 10:22:10,760 sllurp.llrp: DEBUG: starting message callbacks for RO_ACCESS_REPORT
+2019-02-12 10:22:10,760 sllurp.llrp: INFO: will reset reader state on connect
+2019-02-12 10:22:10,760 sllurp.llrp: INFO: will start inventory on connect
+2019-02-12 10:22:10,760 sllurp.llrp: INFO: using antennas: (1,)
+2019-02-12 10:22:10,760 sllurp.llrp: INFO: transmit power: {1: 0}
+2019-02-12 10:22:10,760 sllurp.llrp: INFO: Impinj search mode? None
+2019-02-12 10:22:10,760 sllurp.llrp: DEBUG: ROSpec: <ROSpec>
+	<ROSpecID>1</ROSpecID>
+	<Priority>0</Priority>
+	<CurrentState>'Disabled'</CurrentState>
+	<ROBoundarySpec>
+		<ROSpecStartTrigger>
+			<ROSpecStartTriggerType>'Immediate'</ROSpecStartTriggerType>
+		</ROSpecStartTrigger>
+		<ROSpecStopTrigger>
+			<ROSpecStopTriggerType>'Null'</ROSpecStopTriggerType>
+			<DurationTriggerValue>0</DurationTriggerValue>
+		</ROSpecStopTrigger>
+	</ROBoundarySpec>
+	<AISpec>
+		<AntennaIDs>(1,)</AntennaIDs>
+		<AISpecStopTrigger>
+			<AISpecStopTriggerType>'Null'</AISpecStopTriggerType>
+			<DurationTriggerValue>0</DurationTriggerValue>
+		</AISpecStopTrigger>
+		<InventoryParameterSpec>
+			<InventoryParameterSpecID>1</InventoryParameterSpecID>
+			<ProtocolID>1</ProtocolID>
+			<AntennaConfiguration>
+				<AntennaID>1</AntennaID>
+				<RFTransmitter>
+					<HopTableId>1</HopTableId>
+					<ChannelIndex>1</ChannelIndex>
+					<TransmitPower>0</TransmitPower>
+				</RFTransmitter>
+				<C1G2InventoryCommand>
+					<TagInventoryStateAware>False</TagInventoryStateAware>
+					<C1G2SingulationControl>
+						<Session>2</Session>
+						<TagPopulation>4</TagPopulation>
+						<TagTransitTime>0</TagTransitTime>
+					</C1G2SingulationControl>
+				</C1G2InventoryCommand>
+			</AntennaConfiguration>
+		</InventoryParameterSpec>
+	</AISpec>
+	<ROReportSpec>
+		<N>0</N>
+		<ROReportTrigger>'Upon_N_Tags_Or_End_Of_AISpec'</ROReportTrigger>
+		<TagReportContentSelector>
+			<EnableROSpecID>True</EnableROSpecID>
+			<EnableSpecIndex>False</EnableSpecIndex>
+			<EnableInventoryParameterSpecID>False</EnableInventoryParameterSpecID>
+			<EnableAntennaID>True</EnableAntennaID>
+			<EnableChannelIndex>False</EnableChannelIndex>
+			<EnablePeakRSSI>True</EnablePeakRSSI>
+			<EnableFirstSeenTimestamp>False</EnableFirstSeenTimestamp>
+			<EnableLastSeenTimestamp>True</EnableLastSeenTimestamp>
+			<EnableTagSeenCount>True</EnableTagSeenCount>
+			<EnableAccessSpecID>False</EnableAccessSpecID>
+		</TagReportContentSelector>
+	</ROReportSpec>
+</ROSpec>
+2019-02-12 10:22:10,760 sllurp.llrp: DEBUG: done with message callbacks for RO_ACCESS_REPORT
+2019-02-12 10:22:10,760 sllurp.llrp: DEBUG: ignoring RO_ACCESS_REPORT because not inventorying
+2019-02-12 10:22:10,807 sllurp.llrp: DEBUG: got 18 bytes from reader: b'040d0000001200000000011f000800000000'
+2019-02-12 10:22:10,807 sllurp.llrp: DEBUG: expect 18 bytes (have 18)
+2019-02-12 10:22:10,807 sllurp.llrp: DEBUG: deserializing SET_READER_CONFIG_RESPONSE command
+2019-02-12 10:22:10,807 sllurp.llrp_proto: DEBUG: decode_LLRPStatus
+2019-02-12 10:22:10,807 sllurp.llrp_proto: DEBUG: decode_LLRPStatus: b'011f000800000000'
+2019-02-12 10:22:10,807 sllurp.llrp_proto: DEBUG: decode_LLRPStatus (type=287 len=8)
+2019-02-12 10:22:10,823 sllurp.llrp_proto: DEBUG: decode_FieldError
+2019-02-12 10:22:10,823 sllurp.llrp_proto: DEBUG: no FieldError
+2019-02-12 10:22:10,823 sllurp.llrp_proto: DEBUG: decode_ParameterError
+2019-02-12 10:22:10,823 sllurp.llrp_proto: DEBUG: no ParameterError
+2019-02-12 10:22:10,823 sllurp.llrp: DEBUG: done deserializing SET_READER_CONFIG_RESPONSE command
+2019-02-12 10:22:10,823 sllurp.llrp: DEBUG: LLRPMessage received in state 5: <SET_READER_CONFIG_RESPONSE>
+	<Ver>1</Ver>
+	<Type>13</Type>
+	<ID>0</ID>
+	<LLRPStatus>
+		<StatusCode>'Success'</StatusCode>
+		<ErrorDescription>b''</ErrorDescription>
+	</LLRPStatus>
+</SET_READER_CONFIG_RESPONSE>
+2019-02-12 10:22:10,823 sllurp.llrp: DEBUG: starting message callbacks for SET_READER_CONFIG_RESPONSE
+2019-02-12 10:22:10,823 sllurp.llrp: DEBUG: done with message callbacks for SET_READER_CONFIG_RESPONSE
+2019-02-12 10:22:10,823 sllurp.llrp: DEBUG: in handleMessage(SET_READER_CONFIG_RESPONSE), there are 1 Deferreds
+2019-02-12 10:22:10,823 sllurp.llrp: DEBUG: running 1 Deferreds for SET_READER_CONFIG_RESPONSE; isSuccess=True
+2019-02-12 10:22:10,823 sllurp.llrp: DEBUG: state change: STATE_SENT_SET_CONFIG -> STATE_SENT_SET_CONFIG
+2019-02-12 10:22:10,823 sllurp.llrp: INFO: stopping politely
+2019-02-12 10:22:10,823 sllurp.llrp: DEBUG: serializing DELETE_ACCESSSPEC command
+2019-02-12 10:22:10,823 sllurp.llrp: DEBUG: serialized bytes: b'04290000000e0000000000000000'
+2019-02-12 10:22:10,823 sllurp.llrp: DEBUG: done serializing DELETE_ACCESSSPEC command
+2019-02-12 10:22:10,823 sllurp.llrp: DEBUG: state change: STATE_SENT_SET_CONFIG -> STATE_SENT_DELETE_ACCESSSPEC
+2019-02-12 10:22:10,823 sllurp.llrp: DEBUG: got 18 bytes from reader: b'04330000001200000000011f000800000000'
+2019-02-12 10:22:10,823 sllurp.llrp: DEBUG: expect 18 bytes (have 18)
+2019-02-12 10:22:10,823 sllurp.llrp: DEBUG: deserializing DELETE_ACCESSSPEC_RESPONSE command
+2019-02-12 10:22:10,838 sllurp.llrp_proto: DEBUG: decode_DeleteROSpecResponse
+2019-02-12 10:22:10,838 sllurp.llrp_proto: DEBUG: decode_LLRPStatus
+2019-02-12 10:22:10,838 sllurp.llrp_proto: DEBUG: decode_LLRPStatus: b'011f000800000000'
+2019-02-12 10:22:10,838 sllurp.llrp_proto: DEBUG: decode_LLRPStatus (type=287 len=8)
+2019-02-12 10:22:10,860 sllurp.llrp_proto: DEBUG: decode_FieldError
+2019-02-12 10:22:10,860 sllurp.llrp_proto: DEBUG: no FieldError
+2019-02-12 10:22:10,860 sllurp.llrp_proto: DEBUG: decode_ParameterError
+2019-02-12 10:22:10,860 sllurp.llrp_proto: DEBUG: no ParameterError
+2019-02-12 10:22:10,860 sllurp.llrp: DEBUG: done deserializing DELETE_ACCESSSPEC_RESPONSE command
+2019-02-12 10:22:10,860 sllurp.llrp: DEBUG: LLRPMessage received in state 20: <DELETE_ACCESSSPEC_RESPONSE>
+	<Ver>1</Ver>
+	<Type>51</Type>
+	<ID>0</ID>
+	<LLRPStatus>
+		<StatusCode>'Success'</StatusCode>
+		<ErrorDescription>b''</ErrorDescription>
+	</LLRPStatus>
+</DELETE_ACCESSSPEC_RESPONSE>
+2019-02-12 10:22:10,860 sllurp.llrp: DEBUG: starting message callbacks for DELETE_ACCESSSPEC_RESPONSE
+2019-02-12 10:22:10,860 sllurp.llrp: DEBUG: done with message callbacks for DELETE_ACCESSSPEC_RESPONSE
+2019-02-12 10:22:10,860 sllurp.llrp: DEBUG: in handleMessage(DELETE_ACCESSSPEC_RESPONSE), there are 1 Deferreds
+2019-02-12 10:22:10,860 sllurp.llrp: DEBUG: running 1 Deferreds for DELETE_ACCESSSPEC_RESPONSE; isSuccess=True
+2019-02-12 10:22:10,860 sllurp.llrp: DEBUG: serializing DELETE_ROSPEC command
+2019-02-12 10:22:10,860 sllurp.llrp: DEBUG: serialized bytes: b'04150000000e0000000000000000'
+2019-02-12 10:22:10,860 sllurp.llrp: DEBUG: done serializing DELETE_ROSPEC command
+2019-02-12 10:22:10,860 sllurp.llrp: DEBUG: state change: STATE_SENT_DELETE_ACCESSSPEC -> STATE_SENT_DELETE_ROSPEC
+2019-02-12 10:22:10,860 sllurp.llrp: DEBUG: got 18 bytes from reader: b'041f0000001200000000011f000800000000'
+2019-02-12 10:22:10,860 sllurp.llrp: DEBUG: expect 18 bytes (have 18)
+2019-02-12 10:22:10,860 sllurp.llrp: DEBUG: deserializing DELETE_ROSPEC_RESPONSE command
+2019-02-12 10:22:10,876 sllurp.llrp_proto: DEBUG: decode_DeleteROSpecResponse
+2019-02-12 10:22:10,876 sllurp.llrp_proto: DEBUG: decode_LLRPStatus
+2019-02-12 10:22:10,876 sllurp.llrp_proto: DEBUG: decode_LLRPStatus: b'011f000800000000'
+2019-02-12 10:22:10,876 sllurp.llrp_proto: DEBUG: decode_LLRPStatus (type=287 len=8)
+2019-02-12 10:22:10,892 sllurp.llrp_proto: DEBUG: decode_FieldError
+2019-02-12 10:22:10,892 sllurp.llrp_proto: DEBUG: no FieldError
+2019-02-12 10:22:10,892 sllurp.llrp_proto: DEBUG: decode_ParameterError
+2019-02-12 10:22:10,892 sllurp.llrp_proto: DEBUG: no ParameterError
+2019-02-12 10:22:10,892 sllurp.llrp: DEBUG: done deserializing DELETE_ROSPEC_RESPONSE command
+2019-02-12 10:22:10,892 sllurp.llrp: DEBUG: LLRPMessage received in state 19: <DELETE_ROSPEC_RESPONSE>
+	<Ver>1</Ver>
+	<Type>31</Type>
+	<ID>0</ID>
+	<LLRPStatus>
+		<StatusCode>'Success'</StatusCode>
+		<ErrorDescription>b''</ErrorDescription>
+	</LLRPStatus>
+</DELETE_ROSPEC_RESPONSE>
+2019-02-12 10:22:10,892 sllurp.llrp: DEBUG: starting message callbacks for DELETE_ROSPEC_RESPONSE
+2019-02-12 10:22:10,892 sllurp.llrp: DEBUG: done with message callbacks for DELETE_ROSPEC_RESPONSE
+2019-02-12 10:22:10,892 sllurp.llrp: DEBUG: in handleMessage(DELETE_ROSPEC_RESPONSE), there are 1 Deferreds
+2019-02-12 10:22:10,892 sllurp.llrp: DEBUG: state change: STATE_SENT_DELETE_ROSPEC -> STATE_CONNECTED
+2019-02-12 10:22:10,892 sllurp.llrp: DEBUG: running 1 Deferreds for DELETE_ROSPEC_RESPONSE; isSuccess=True
+2019-02-12 10:22:10,892 sllurp.llrp: INFO: Impinj search mode? None
+2019-02-12 10:22:10,892 sllurp.llrp: DEBUG: ROSpec: <ROSpec>
+	<ROSpecID>1</ROSpecID>
+	<Priority>0</Priority>
+	<CurrentState>'Disabled'</CurrentState>
+	<ROBoundarySpec>
+		<ROSpecStartTrigger>
+			<ROSpecStartTriggerType>'Immediate'</ROSpecStartTriggerType>
+		</ROSpecStartTrigger>
+		<ROSpecStopTrigger>
+			<ROSpecStopTriggerType>'Null'</ROSpecStopTriggerType>
+			<DurationTriggerValue>0</DurationTriggerValue>
+		</ROSpecStopTrigger>
+	</ROBoundarySpec>
+	<AISpec>
+		<AntennaIDs>(1,)</AntennaIDs>
+		<AISpecStopTrigger>
+			<AISpecStopTriggerType>'Null'</AISpecStopTriggerType>
+			<DurationTriggerValue>0</DurationTriggerValue>
+		</AISpecStopTrigger>
+		<InventoryParameterSpec>
+			<InventoryParameterSpecID>1</InventoryParameterSpecID>
+			<ProtocolID>1</ProtocolID>
+			<AntennaConfiguration>
+				<AntennaID>1</AntennaID>
+				<RFTransmitter>
+					<HopTableId>1</HopTableId>
+					<ChannelIndex>1</ChannelIndex>
+					<TransmitPower>29</TransmitPower>
+				</RFTransmitter>
+				<C1G2InventoryCommand>
+					<TagInventoryStateAware>False</TagInventoryStateAware>
+					<C1G2RFControl>
+						<ModeIndex>0</ModeIndex>
+						<Tari>0</Tari>
+					</C1G2RFControl>
+					<C1G2SingulationControl>
+						<Session>2</Session>
+						<TagPopulation>4</TagPopulation>
+						<TagTransitTime>0</TagTransitTime>
+					</C1G2SingulationControl>
+				</C1G2InventoryCommand>
+			</AntennaConfiguration>
+		</InventoryParameterSpec>
+	</AISpec>
+	<ROReportSpec>
+		<N>0</N>
+		<ROReportTrigger>'Upon_N_Tags_Or_End_Of_AISpec'</ROReportTrigger>
+		<TagReportContentSelector>
+			<EnableROSpecID>True</EnableROSpecID>
+			<EnableSpecIndex>False</EnableSpecIndex>
+			<EnableInventoryParameterSpecID>False</EnableInventoryParameterSpecID>
+			<EnableAntennaID>True</EnableAntennaID>
+			<EnableChannelIndex>False</EnableChannelIndex>
+			<EnablePeakRSSI>True</EnablePeakRSSI>
+			<EnableFirstSeenTimestamp>False</EnableFirstSeenTimestamp>
+			<EnableLastSeenTimestamp>True</EnableLastSeenTimestamp>
+			<EnableTagSeenCount>True</EnableTagSeenCount>
+			<EnableAccessSpecID>False</EnableAccessSpecID>
+		</TagReportContentSelector>
+	</ROReportSpec>
+</ROSpec>
+2019-02-12 10:22:10,892 sllurp.llrp: INFO: starting inventory
+2019-02-12 10:22:10,892 sllurp.llrp: DEBUG: made enabled_rospec
+2019-02-12 10:22:10,892 sllurp.llrp: DEBUG: made added_rospec
+2019-02-12 10:22:10,892 sllurp.llrp: DEBUG: about to send_ADD_ROSPEC
+2019-02-12 10:22:10,892 sllurp.llrp: DEBUG: serializing ADD_ROSPEC command
+2019-02-12 10:22:10,892 sllurp.llrp_proto: DEBUG: encoding AntennaConfiguration: {'AntennaID': 1, 'RFTransmitter': {'HopTableId': 1, 'ChannelIndex': 1, 'TransmitPower': 29}, 'C1G2InventoryCommand': {'TagInventoryStateAware': False, 'C1G2SingulationControl': {'Session': 2, 'TagPopulation': 4, 'TagTransitTime': 0}, 'C1G2RFControl': {'ModeIndex': 0, 'Tari': 0}}}
+2019-02-12 10:22:10,892 sllurp.llrp: DEBUG: serialized bytes: b'0414000000730000000000b1006900000001000000b2001200b300050100b60009000000000000b700400001000100b80009000000000000ba002f00010100de0028000100e0000a00010001001d014a001800014f0008000000000150000b8000040000000000ed000d01000000ee00069580'
+2019-02-12 10:22:10,907 sllurp.llrp: DEBUG: done serializing ADD_ROSPEC command
+2019-02-12 10:22:10,907 sllurp.llrp: DEBUG: sent ADD_ROSPEC
+2019-02-12 10:22:10,907 sllurp.llrp: DEBUG: state change: STATE_CONNECTED -> STATE_SENT_ADD_ROSPEC
+2019-02-12 10:22:10,907 sllurp.llrp: DEBUG: got 113 bytes from reader: b'041e0000007100000000011f006700c9002f52465472616e736d697474657220706172616d657465722c20696e76616c696420486f705461626c654944202831290121003000b100c80121002800b700c80121002000ba00c80121001800de00c80121001000e000c901200008000000c9'
+2019-02-12 10:22:10,907 sllurp.llrp: DEBUG: expect 113 bytes (have 113)
+2019-02-12 10:22:10,907 sllurp.llrp: DEBUG: deserializing ADD_ROSPEC_RESPONSE command
+2019-02-12 10:22:10,907 sllurp.llrp_proto: DEBUG: decode_AddROSpecResponse
+2019-02-12 10:22:10,923 sllurp.llrp_proto: DEBUG: decode_LLRPStatus
+2019-02-12 10:22:10,923 sllurp.llrp_proto: DEBUG: decode_LLRPStatus: b'011f006700c9002f52465472616e736d697474657220706172616d657465722c20696e76616c696420486f705461626c654944202831290121003000b100c80121002800b700c80121002000ba00c80121001800de00c80121001000e000c901200008000000c9'
+2019-02-12 10:22:10,923 sllurp.llrp_proto: DEBUG: decode_LLRPStatus (type=287 len=103)
+2019-02-12 10:22:10,923 sllurp.llrp_proto: DEBUG: decode_FieldError
+2019-02-12 10:22:10,923 sllurp.llrp_proto: DEBUG: no FieldError
+2019-02-12 10:22:10,938 sllurp.llrp_proto: DEBUG: decode_ParameterError
+2019-02-12 10:22:10,938 sllurp.llrp_proto: DEBUG: decode_ParameterError (type=289 len=48 data=b'\x00\xb1\x00\xc8\x01!\x00(\x00\xb7\x00\xc8\x01!\x00 \x00\xba\x00\xc8\x01!\x00\x18\x00\xde\x00\xc8\x01!\x00\x10\x00\xe0\x00\xc9\x01 \x00\x08\x00\x00\x00\xc9')
+2019-02-12 10:22:10,938 sllurp.llrp_proto: DEBUG: decode_FieldError
+2019-02-12 10:22:10,954 sllurp.llrp_proto: DEBUG: decode_ParameterError
+2019-02-12 10:22:10,961 sllurp.llrp_proto: DEBUG: decode_ParameterError (type=289 len=40 data=b'\x00\xb7\x00\xc8\x01!\x00 \x00\xba\x00\xc8\x01!\x00\x18\x00\xde\x00\xc8\x01!\x00\x10\x00\xe0\x00\xc9\x01 \x00\x08\x00\x00\x00\xc9')
+2019-02-12 10:22:10,961 sllurp.llrp_proto: DEBUG: decode_FieldError
+2019-02-12 10:22:10,961 sllurp.llrp_proto: DEBUG: decode_ParameterError
+2019-02-12 10:22:10,976 sllurp.llrp_proto: DEBUG: decode_ParameterError (type=289 len=32 data=b'\x00\xba\x00\xc8\x01!\x00\x18\x00\xde\x00\xc8\x01!\x00\x10\x00\xe0\x00\xc9\x01 \x00\x08\x00\x00\x00\xc9')
+2019-02-12 10:22:10,976 sllurp.llrp_proto: DEBUG: decode_FieldError
+2019-02-12 10:22:10,992 sllurp.llrp_proto: DEBUG: decode_ParameterError
+2019-02-12 10:22:10,992 sllurp.llrp_proto: DEBUG: decode_ParameterError (type=289 len=24 data=b'\x00\xde\x00\xc8\x01!\x00\x10\x00\xe0\x00\xc9\x01 \x00\x08\x00\x00\x00\xc9')
+2019-02-12 10:22:10,992 sllurp.llrp_proto: DEBUG: decode_FieldError
+2019-02-12 10:22:11,007 sllurp.llrp_proto: DEBUG: decode_ParameterError
+2019-02-12 10:22:11,007 sllurp.llrp_proto: DEBUG: decode_ParameterError (type=289 len=16 data=b'\x00\xe0\x00\xc9\x01 \x00\x08\x00\x00\x00\xc9')
+2019-02-12 10:22:11,023 sllurp.llrp_proto: DEBUG: decode_FieldError
+2019-02-12 10:22:11,023 sllurp.llrp_proto: DEBUG: decode_FieldError (type=288 len=8 data=b'\x00\x00\x00\xc9')
+2019-02-12 10:22:11,039 sllurp.llrp_proto: DEBUG: decode_ParameterError
+2019-02-12 10:22:11,039 sllurp.llrp: DEBUG: done deserializing ADD_ROSPEC_RESPONSE command
+2019-02-12 10:22:11,039 sllurp.llrp: DEBUG: LLRPMessage received in state 15: <ADD_ROSPEC_RESPONSE>
+	<Ver>1</Ver>
+	<Type>30</Type>
+	<ID>0</ID>
+	<LLRPStatus>
+		<StatusCode>'P_FieldError'</StatusCode>
+		<ErrorDescription>b'RFTransmitter parameter, invalid HopTableID (1)'</ErrorDescription>
+		<ParameterError>
+			<ParameterType>177</ParameterType>
+			<ErrorCode>200</ErrorCode>
+			<ParameterError>
+				<ParameterType>183</ParameterType>
+				<ErrorCode>200</ErrorCode>
+				<ParameterError>
+					<ParameterType>186</ParameterType>
+					<ErrorCode>200</ErrorCode>
+					<ParameterError>
+						<ParameterType>222</ParameterType>
+						<ErrorCode>200</ErrorCode>
+						<ParameterError>
+							<ParameterType>224</ParameterType>
+							<ErrorCode>201</ErrorCode>
+							<FieldError>
+								<FieldNum>0</FieldNum>
+							</FieldError>
+						</ParameterError>
+					</ParameterError>
+				</ParameterError>
+			</ParameterError>
+		</ParameterError>
+	</LLRPStatus>
+</ADD_ROSPEC_RESPONSE>
+2019-02-12 10:22:11,039 sllurp.llrp: DEBUG: starting message callbacks for ADD_ROSPEC_RESPONSE
+2019-02-12 10:22:11,039 sllurp.llrp: DEBUG: done with message callbacks for ADD_ROSPEC_RESPONSE
+2019-02-12 10:22:11,039 sllurp.llrp: DEBUG: in handleMessage(ADD_ROSPEC_RESPONSE), there are 1 Deferreds
+2019-02-12 10:22:11,039 sllurp.llrp: CRITICAL: Error P_FieldError adding ROSpec: b'RFTransmitter parameter, invalid HopTableID (1)'
+2019-02-12 10:23:33,685 sllurp.llrp: INFO: connecting to 192.168.1.105:5084...
+2019-02-12 10:23:33,685 sllurp.llrp: DEBUG: Building protocol for 192.168.1.105:5084
+2019-02-12 10:23:33,685 sllurp.llrp: DEBUG: Antennas in buildProtocol: None
+2019-02-12 10:23:33,685 sllurp.llrp: DEBUG: 192.168.1.105:5084 start_inventory: None
+2019-02-12 10:23:33,685 sllurp.llrp: INFO: will reset reader state on connect
+2019-02-12 10:23:33,685 sllurp.llrp: INFO: will start inventory on connect
+2019-02-12 10:23:33,685 sllurp.llrp: INFO: using antennas: (1,)
+2019-02-12 10:23:33,685 sllurp.llrp: INFO: transmit power: {1: 0}
+2019-02-12 10:23:33,685 sllurp.llrp: INFO: connected to ('192.168.1.105', 5084) (192.168.1.105:5084)
+80000c00035d13b1646a04010000060004'
+2019-02-12 10:23:33,685 sllurp.llrp: DEBUG: expect 32 bytes (have 32)
+2019-02-12 10:23:33,685 sllurp.llrp: DEBUG: deserializing READER_EVENT_NOTIFICATION command
+2019-02-12 10:23:33,685 sllurp.llrp_proto: DEBUG: decode_ReaderEventNotification
+2019-02-12 10:23:33,701 sllurp.llrp_proto: DEBUG: decode_ReaderEventNotificationData (type=246 len=22)
+2019-02-12 10:23:33,701 sllurp.llrp_proto: DEBUG: decode_UTCTimestamp
+2019-02-12 10:23:33,701 sllurp.llrp_proto: DEBUG: decode_UTCTimestamp (type=128 len=12)
+2019-02-12 10:23:33,701 sllurp.llrp_proto: DEBUG: decode_ConnectionAttemptEvent
+2019-02-12 10:23:33,716 sllurp.llrp_proto: DEBUG: decode_ConnectionAttemptEvent (type=256 len=6)
+2019-02-12 10:23:33,716 sllurp.llrp_proto: DEBUG: decode_AntennaEvent
+2019-02-12 10:23:33,716 sllurp.llrp: DEBUG: done deserializing READER_EVENT_NOTIFICATION command
+2019-02-12 10:23:33,716 sllurp.llrp: DEBUG: LLRPMessage received in state 15: <READER_EVENT_NOTIFICATION>
+	<Ver>1</Ver>
+	<Type>63</Type>
+	<ID>0</ID>
+	<ReaderEventNotificationData>
+		<ConnectionAttemptEvent>
+			<Status>'Another connection attempted'</Status>
+		</ConnectionAttemptEvent>
+	</ReaderEventNotificationData>
+</READER_EVENT_NOTIFICATION>
+2019-02-12 10:23:33,716 sllurp.llrp: DEBUG: starting message callbacks for READER_EVENT_NOTIFICATION
+2019-02-12 10:23:33,716 sllurp.llrp: DEBUG: done with message callbacks for READER_EVENT_NOTIFICATION
+2019-02-12 10:23:33,716 sllurp.llrp: DEBUG: Got reader event notification
+2019-02-12 10:23:33,785 sllurp.llrp: DEBUG: got 32 bytes from reader: b'043f000000200000000100f600160080000c00035d13b165f2fb010000060002'
+2019-02-12 10:23:33,785 sllurp.llrp: DEBUG: expect 32 bytes (have 32)
+2019-02-12 10:23:33,785 sllurp.llrp: DEBUG: deserializing READER_EVENT_NOTIFICATION command
+2019-02-12 10:23:33,832 sllurp.llrp_proto: DEBUG: decode_ReaderEventNotification
+2019-02-12 10:23:33,832 sllurp.llrp_proto: DEBUG: decode_ReaderEventNotificationData (type=246 len=22)
+2019-02-12 10:23:33,848 sllurp.llrp_proto: DEBUG: decode_UTCTimestamp
+2019-02-12 10:23:33,848 sllurp.llrp_proto: DEBUG: decode_UTCTimestamp (type=128 len=12)
+2019-02-12 10:23:33,848 sllurp.llrp_proto: DEBUG: decode_ConnectionAttemptEvent
+2019-02-12 10:23:33,864 sllurp.llrp_proto: DEBUG: decode_ConnectionAttemptEvent (type=256 len=6)
+2019-02-12 10:23:33,864 sllurp.llrp_proto: DEBUG: decode_AntennaEvent
+2019-02-12 10:23:33,864 sllurp.llrp: DEBUG: done deserializing READER_EVENT_NOTIFICATION command
+2019-02-12 10:23:33,864 sllurp.llrp: DEBUG: LLRPMessage received in state 1: <READER_EVENT_NOTIFICATION>
+	<Ver>1</Ver>
+	<Type>63</Type>
+	<ID>1</ID>
+	<ReaderEventNotificationData>
+		<ConnectionAttemptEvent>
+			<Status>'Failed (a Client initiated connection already exists)'</Status>
+		</ConnectionAttemptEvent>
+	</ReaderEventNotificationData>
+</READER_EVENT_NOTIFICATION>
+2019-02-12 10:23:33,864 sllurp.llrp: DEBUG: starting message callbacks for READER_EVENT_NOTIFICATION
+2019-02-12 10:23:33,864 sllurp.llrp: DEBUG: done with message callbacks for READER_EVENT_NOTIFICATION
+2019-02-12 10:23:33,864 sllurp.llrp: DEBUG: in handleMessage(READER_EVENT_NOTIFICATION), there are 0 Deferreds
+2019-02-12 10:23:33,864 sllurp.llrp: CRITICAL: Could not start session on reader: Failed (a Client initiated connection already exists)
+2019-02-12 10:23:35,808 sllurp.llrp: INFO: lost connection: Connection was closed cleanly.
+2019-02-12 10:24:06,257 sllurp.llrp: INFO: connecting to 192.168.1.105:5084...
+2019-02-12 10:24:06,257 sllurp.llrp: DEBUG: Building protocol for 192.168.1.105:5084
+2019-02-12 10:24:06,257 sllurp.llrp: DEBUG: Antennas in buildProtocol: None
+2019-02-12 10:24:06,257 sllurp.llrp: DEBUG: 192.168.1.105:5084 start_inventory: None
+2019-02-12 10:24:06,257 sllurp.llrp: INFO: will reset reader state on connect
+2019-02-12 10:24:06,257 sllurp.llrp: INFO: will start inventory on connect
+2019-02-12 10:24:06,257 sllurp.llrp: INFO: using antennas: (1,)
+2019-02-12 10:24:06,257 sllurp.llrp: INFO: transmit power: {1: 0}
+2019-02-12 10:24:06,257 sllurp.llrp: INFO: connected to ('192.168.1.105', 5084) (192.168.1.105:5084)
+2019-02-12 10:24:06,358 sllurp.llrp: DEBUG: got 32 bytes from reader: b'043f000000200000000100f600160080000c00035d13b351ff72010000060002'
+2019-02-12 10:24:06,358 sllurp.llrp: DEBUG: expect 32 bytes (have 32)
+2019-02-12 10:24:06,358 sllurp.llrp: DEBUG: deserializing READER_EVENT_NOTIFICATION command
+2019-02-12 10:24:06,411 sllurp.llrp_proto: DEBUG: decode_ReaderEventNotification
+2019-02-12 10:24:06,411 sllurp.llrp_proto: DEBUG: decode_ReaderEventNotificationData (type=246 len=22)
+2019-02-12 10:24:06,427 sllurp.llrp_proto: DEBUG: decode_UTCTimestamp
+2019-02-12 10:24:06,427 sllurp.llrp_proto: DEBUG: decode_UTCTimestamp (type=128 len=12)
+2019-02-12 10:24:06,427 sllurp.llrp_proto: DEBUG: decode_ConnectionAttemptEvent
+2019-02-12 10:24:06,442 sllurp.llrp_proto: DEBUG: decode_ConnectionAttemptEvent (type=256 len=6)
+2019-02-12 10:24:06,442 sllurp.llrp_proto: DEBUG: decode_AntennaEvent
+2019-02-12 10:24:06,442 sllurp.llrp: DEBUG: done deserializing READER_EVENT_NOTIFICATION command
+2019-02-12 10:24:06,442 sllurp.llrp: DEBUG: LLRPMessage received in state 1: <READER_EVENT_NOTIFICATION>
+	<Ver>1</Ver>
+	<Type>63</Type>
+	<ID>1</ID>
+	<ReaderEventNotificationData>
+		<ConnectionAttemptEvent>
+			<Status>'Failed (a Client initiated connection already exists)'</Status>
+		</ConnectionAttemptEvent>
+	</ReaderEventNotificationData>
+</READER_EVENT_NOTIFICATION>
+2019-02-12 10:24:06,442 sllurp.llrp: DEBUG: starting message callbacks for READER_EVENT_NOTIFICATION
+2019-02-12 10:24:06,442 sllurp.llrp: DEBUG: done with message callbacks for READER_EVENT_NOTIFICATION
+2019-02-12 10:24:06,442 sllurp.llrp: DEBUG: in handleMessage(READER_EVENT_NOTIFICATION), there are 0 Deferreds
+2019-02-12 10:24:06,442 sllurp.llrp: CRITICAL: Could not start session on reader: Failed (a Client initiated connection already exists)
+2019-02-12 10:24:08,399 sllurp.llrp: INFO: lost connection: Connection was closed cleanly.
+2019-02-12 10:26:29,695 sllurp.llrp: INFO: connecting to 192.168.1.105:5084...
+2019-02-12 10:26:29,695 sllurp.llrp: DEBUG: Building protocol for 192.168.1.105:5084
+2019-02-12 10:26:29,695 sllurp.llrp: DEBUG: Antennas in buildProtocol: None
+2019-02-12 10:26:29,695 sllurp.llrp: DEBUG: 192.168.1.105:5084 start_inventory: None
+2019-02-12 10:26:29,695 sllurp.llrp: INFO: will reset reader state on connect
+2019-02-12 10:26:29,695 sllurp.llrp: INFO: will start inventory on connect
+2019-02-12 10:26:29,695 sllurp.llrp: INFO: using antennas: (1,)
+2019-02-12 10:26:29,711 sllurp.llrp: INFO: transmit power: {1: 0}
+2019-02-12 10:26:29,711 sllurp.llrp: INFO: connected to ('192.168.1.105', 5084) (192.168.1.105:5084)
+2019-02-12 10:26:29,811 sllurp.llrp: DEBUG: got 32 bytes from reader: b'043f000000200000000100f600160080000c00035d13bbc8df72010000060002'
+2019-02-12 10:26:29,811 sllurp.llrp: DEBUG: expect 32 bytes (have 32)
+2019-02-12 10:26:29,811 sllurp.llrp: DEBUG: deserializing READER_EVENT_NOTIFICATION command
+2019-02-12 10:26:29,843 sllurp.llrp_proto: DEBUG: decode_ReaderEventNotification
+2019-02-12 10:26:29,858 sllurp.llrp_proto: DEBUG: decode_ReaderEventNotificationData (type=246 len=22)
+2019-02-12 10:26:29,858 sllurp.llrp_proto: DEBUG: decode_UTCTimestamp
+2019-02-12 10:26:29,865 sllurp.llrp_proto: DEBUG: decode_UTCTimestamp (type=128 len=12)
+2019-02-12 10:26:29,865 sllurp.llrp_proto: DEBUG: decode_ConnectionAttemptEvent
+2019-02-12 10:26:29,865 sllurp.llrp_proto: DEBUG: decode_ConnectionAttemptEvent (type=256 len=6)
+2019-02-12 10:26:29,885 sllurp.llrp_proto: DEBUG: decode_AntennaEvent
+2019-02-12 10:26:29,885 sllurp.llrp: DEBUG: done deserializing READER_EVENT_NOTIFICATION command
+2019-02-12 10:26:29,885 sllurp.llrp: DEBUG: LLRPMessage received in state 1: <READER_EVENT_NOTIFICATION>
+	<Ver>1</Ver>
+	<Type>63</Type>
+	<ID>1</ID>
+	<ReaderEventNotificationData>
+		<ConnectionAttemptEvent>
+			<Status>'Failed (a Client initiated connection already exists)'</Status>
+		</ConnectionAttemptEvent>
+	</ReaderEventNotificationData>
+</READER_EVENT_NOTIFICATION>
+2019-02-12 10:26:29,885 sllurp.llrp: DEBUG: starting message callbacks for READER_EVENT_NOTIFICATION
+2019-02-12 10:26:29,885 sllurp.llrp: DEBUG: done with message callbacks for READER_EVENT_NOTIFICATION
+2019-02-12 10:26:29,886 sllurp.llrp: DEBUG: in handleMessage(READER_EVENT_NOTIFICATION), there are 0 Deferreds
+2019-02-12 10:26:29,886 sllurp.llrp: CRITICAL: Could not start session on reader: Failed (a Client initiated connection already exists)
+2019-02-12 10:26:31,832 sllurp.llrp: INFO: lost connection: Connection was closed cleanly.

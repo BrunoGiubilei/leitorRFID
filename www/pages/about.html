@@ -1,0 +1,107 @@
+<template>
+  <div class="page" data-name="about">
+    <div class="page-content bg-color-black">
+      <p class="text-align-center no-margin">
+        {{#if epc}}
+          <video id="video" controls autoplay>
+            <source src="../assets/videos/{{epc}}.mp4" type="video/mp4">
+          </video>
+        {{/if}} 
+      </p>
+
+      <div id="linha_produtos" class="row">
+        {{#each produtos}}
+          <div class="col col-produto card card-expandable col-produto-foto" style="background: url(../assets/fotos/{{referencia}}.jpeg);" @click="showInfo('{{referencia}}')">
+            <div class="card-content">
+              <div class="card-content-padding info{{referencia}} display-none" style="  background: #000000b8;height: 180px;color: white;">
+                <span class="font-nunito-light" style="position: absolute;right: 22px;">{{referencia}}</span>
+                <span class="font-nunito-black" style="font-size:30px;position: absolute;top: 8px;">{{nome}}</span>
+                <span class="font-nunito-extra-bold" style="position: absolute;right: 15px;bottom: 0px;font-size: 40px;">{{preco}}</span>
+                <span class="font-nunito-regular" style="position: absolute;left: 17px;top: 60px;width: 410px;">{{descricao}}</span>
+                <span class="font-nunito-black-italic" style="position: absolute;left: 17px;bottom: 45px;">{{material}} - {{cor}}</span>
+                <span class="font-nunito-semi-bold" style="position: absolute;bottom: 5px;left: 17px;width: 454px;">{{detalhes_tipo}}: {{detalhes}}</span>
+              </div>
+            </div>
+          </div>
+        {{/each}}
+      </div>
+      
+    </div>
+  </div>
+</template>
+<style>
+  #video {
+    height: 79vh;
+    outline: none;
+  }
+  .col-produto {
+    height: 14vh !important;
+    width: 14vh !important;
+    border-radius: 12px;
+  }
+  .col-produto-foto {
+    background-position: center !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+  }
+</style>
+<script>
+  return {
+    on: {
+      pageInit: function(e, page) {
+        var self = this, epc = JSON.parse(self.$app.data.epc.replace(new RegExp("b".replace(/([.*+?^=!:${}()|\[\]\/\\])/g, "\\$1"), 'g'), '').replace(new RegExp("'".replace(/([.*+?^=!:${}()|\[\]\/\\])/g, "\\$1"), 'g'), '"'))[0];
+        var produtos;
+
+        if (self.$app.data.videos.find(function(e){return e.epc === epc}) !== undefined) {
+          produtos = self.$app.data.videos.find(function(e){return e.epc === epc}).produtos;
+
+          self.$app.data.epc = epc;
+
+          self.$setState({
+            produtos: produtos,
+            epc: epc
+          });
+          
+          document.querySelector("#linha_produtos").style.width = (Number(produtos.length) * 116.66).toString()+"px";
+        }
+        
+        self.getEPC2();
+      }
+    },
+    methods: {
+      getEPC2: function() {
+        var self = this;
+
+        self.$root.getEPC().then(function(request) {
+          if (request.data.length > 0) {
+            if (self.$app.data.videos.find(function(e){return e.epc === JSON.parse(JSON.parse(request.data).epc.replace(new RegExp("b".replace(/([.*+?^=!:${}()|\[\]\/\\])/g, "\\$1"), 'g'), '').replace(new RegExp("'".replace(/([.*+?^=!:${}()|\[\]\/\\])/g, "\\$1"), 'g'), '"'))[0]}) === undefined) {
+              self.$app.view.main.router.back();
+            }
+          }
+        });
+
+        setTimeout(function() {
+          if (typeof self.getEPC2 === "function") {
+            self.getEPC2();
+          }
+        },1000);
+      },
+      esconderInfo: function() {
+        document.querySelectorAll(".card-content-padding").forEach(function(info) {
+          if (info.classList.contains("display-none") === false) {
+            info.classList.add("display-none");
+          }
+        });
+      },
+      showInfo: function(referencia) {
+        var self = this;
+        
+        document.querySelector(".card-backdrop").addEventListener("click",function() {
+          self.esconderInfo();
+        });
+
+        document.querySelector(".info"+referencia).classList.remove("display-none");
+      }
+    }
+  }
+</script>

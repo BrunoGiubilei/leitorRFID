@@ -1,0 +1,142 @@
+@font-face {
+  font-family: 'NunitoBlack';
+  src: url('../fonts/NunitoSans-Black.ttf');
+  font-weight: normal;
+  font-style: normal;
+}
+.font-nunito-black {
+  font-family: 'NunitoBlack', sans-serif;
+}
+@font-face {
+  font-family: 'NunitoBlackItalic';
+  src: url('../fonts/NunitoSans-BlackItalic.ttf');
+  font-weight: normal;
+  font-style: normal;
+}
+.font-nunito-black-italic {
+  font-family: 'NunitoBlackItalic', sans-serif;
+}
+@font-face {
+  font-family: 'NunitoSansBold';
+  src: url('../fonts/NunitoSans-Bold.ttf');
+  font-weight: normal;
+  font-style: normal;
+}
+.font-nunito-bold {
+  font-family: 'NunitoSansBold', sans-serif;
+}
+@font-face {
+  font-family: 'NunitoSansBoldItalic';
+  src: url('../fonts/NunitoSans-BoldItalic.ttf');
+  font-weight: normal;
+  font-style: normal;
+}
+.font-nunito-bold-italic {
+  font-family: 'NunitoSansBoldItalic', sans-serif;
+}
+@font-face {
+  font-family: 'NunitoSansExtraBold';
+  src: url('../fonts/NunitoSans-ExtraBold.ttf');
+  font-weight: normal;
+  font-style: normal;
+}
+.font-nunito-extra-bold {
+  font-family: 'NunitoSansExtraBold', sans-serif;
+}
+@font-face {
+  font-family: 'NunitoSansExtraBoldItalic';
+  src: url('../fonts/NunitoSans-ExtraBoldItalic.ttf');
+  font-weight: normal;
+  font-style: normal;
+}
+.font-nunito-extra-bold-italic {
+  font-family: 'NunitoSansExtraBoldItalic', sans-serif;
+}
+@font-face {
+  font-family: 'NunitoSansExtraLight';
+  src: url('../fonts/NunitoSans-ExtraLight.ttf');
+  font-weight: normal;
+  font-style: normal;
+}
+.font-nunito-extra-light {
+  font-family: 'NunitoSansExtraLight', sans-serif;
+}
+@font-face {
+  font-family: 'NunitoSansExtraLightItalic';
+  src: url('../fonts/NunitoSans-ExtraLightItalic.ttf');
+  font-weight: normal;
+  font-style: normal;
+}
+.font-nunito-extra-light-italic {
+  font-family: 'NunitoSansExtraLightItalic', sans-serif;
+}
+@font-face {
+  font-family: 'NunitoItalic';
+  src: url('../fonts/NunitoSans-Italic.ttf');
+  font-weight: normal;
+  font-style: normal;
+}
+.font-nunito-italic {
+  font-family: 'NunitoItalic', sans-serif;
+}
+@font-face {
+  font-family: 'NunitoLight';
+  src: url('../fonts/NunitoSans-Light.ttf');
+  font-weight: normal;
+  font-style: normal;
+}
+.font-nunito-light {
+  font-family: 'NunitoLight', sans-serif;
+}
+@font-face {
+  font-family: 'NunitoLightItalic';
+  src: url('../fonts/NunitoSans-LightItalic.ttf');
+  font-weight: normal;
+  font-style: normal;
+}
+.font-nunito-light-italic {
+  font-family: 'NunitoLightItalic', sans-serif;
+}
+@font-face {
+  font-family: 'NunitoRegular';
+  src: url('../fonts/NunitoSans-Regular.ttf');
+  font-weight: normal;
+  font-style: normal;
+}
+.font-nunito-regular {
+  font-family: 'NunitoRegular', sans-serif;
+}
+@font-face {
+  font-family: 'NunitoSemiBold';
+  src: url('../fonts/NunitoSans-SemiBold.ttf');
+  font-weight: normal;
+  font-style: normal;
+}
+.font-nunito-semi-bold {
+  font-family: 'NunitoSemiBold', sans-serif;
+}
+@font-face {
+  font-family: 'NunitoSemiBoldItalic';
+  src: url('../fonts/NunitoSans-SemiBoldItalic.ttf');
+  font-weight: normal;
+  font-style: normal;
+}
+.font-nunito-semi-bold-italic {
+  font-family: 'NunitoSemiBoldItalic', sans-serif;
+}
+
+
+/* Your app custom styles here */
+.page-content-home {
+  background: rgba(255,255,255,1);
+  background: -moz-linear-gradient(top, rgba(255,255,255,1) 0%, rgba(245,245,245,1) 100%);
+  background: -webkit-gradient(left top, left bottom, color-stop(0%, rgba(255,255,255,1)), color-stop(100%, rgba(245,245,245,1)));
+  background: -webkit-linear-gradient(top, rgba(255,255,255,1) 0%, rgba(245,245,245,1) 100%);
+  background: -o-linear-gradient(top, rgba(255,255,255,1) 0%, rgba(245,245,245,1) 100%);
+  background: -ms-linear-gradient(top, rgba(255,255,255,1) 0%, rgba(245,245,245,1) 100%);
+  background: linear-gradient(to bottom, rgba(255,255,255,1) 0%, rgba(245,245,245,1) 100%);
+  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#f5f5f5', GradientType=0 );
+}
+.color-preto {
+  background: #141414 !important;
+}
