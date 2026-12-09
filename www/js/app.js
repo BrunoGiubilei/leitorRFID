@@ -128,6 +128,8 @@ var app = new Framework7({
   },
   // App root methods
   methods: {
+    // Consulta o EPC lido pelo leitor (epc.txt) a cada segundo e navega
+    // para a tela do look quando o EPC pertence à base de looks.
     abreProdutos: function() {
       var self = this;
 
@@ -135,6 +137,9 @@ var app = new Framework7({
         if (request.data.length > 0) {
           if (JSON.parse(request.data).epc.length > 2) {
             self.data.epc = JSON.parse(request.data).epc;
+            // O leitor.py grava o EPC como repr de lista Python, ex.:
+            // "[b'438011001937500301100200']". O código remove o "b" e troca
+            // as aspas simples por duplas para obter o EPC puro via JSON.
             if (self.data.videos.find(function(e){return e.epc === JSON.parse(self.data.epc.replace(new RegExp("b".replace(/([.*+?^=!:${}()|\[\]\/\\])/g, "\\$1"), 'g'), '').replace(new RegExp("'".replace(/([.*+?^=!:${}()|\[\]\/\\])/g, "\\$1"), 'g'), '"'))[0]}) !== undefined) {
               self.view.main.router.navigate('/about/');
             }
@@ -142,10 +147,12 @@ var app = new Framework7({
         }
       });
 
+      // Re-agenda o polling: o app nunca para de consultar o EPC.
       setTimeout(function() {
         self.methods.abreProdutos();
       },1000);
     },
+    // Lê o arquivo www/assets/epc.txt servido pelo http-server.
     getEPC: function() {
       var self = this;
       return self.request.promise.get("assets/epc.txt");

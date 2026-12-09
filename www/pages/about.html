@@ -49,6 +49,8 @@
   return {
     on: {
       pageInit: function(e, page) {
+        // Normaliza o EPC lido (mesma limpeza do app.js) e monta a tela
+        // com o vídeo do look e os cards dos produtos correspondentes.
         var self = this, epc = JSON.parse(self.$app.data.epc.replace(new RegExp("b".replace(/([.*+?^=!:${}()|\[\]\/\\])/g, "\\$1"), 'g'), '').replace(new RegExp("'".replace(/([.*+?^=!:${}()|\[\]\/\\])/g, "\\$1"), 'g'), '"'))[0];
         var produtos;
 
@@ -61,14 +63,17 @@
             produtos: produtos,
             epc: epc
           });
-          
+
+          // Largura da linha de cards = quantidade de produtos * largura do card.
           document.querySelector("#linha_produtos").style.width = (Number(produtos.length) * 116.66).toString()+"px";
         }
-        
+
         self.getEPC2();
       }
     },
     methods: {
+      // Vigia o EPC enquanto a tela está aberta: se a etiqueta sair do
+      // alcance do leitor (EPC fora da base), volta para a tela anterior.
       getEPC2: function() {
         var self = this;
 
